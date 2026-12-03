@@ -148,17 +148,6 @@
   word-break: break-word;
 }
 
-.card-location-icon {
-  flex-shrink: 0;
-  color: var(--accent-pink);
-  opacity: 0.85;
-}
-
-.card-location-icon--online {
-  color: var(--accent-indigo);
-  opacity: 0.95;
-}
-
 /* Card Format Badge (In-Person / Virtual) */
 .card-format-badge {
   display: inline-flex;
@@ -246,6 +235,86 @@
   margin-left: 0;
 }
 
+/* Multi-Session Compact Card (Same talk delivered multiple times in a year) */
+.card--multi-session {
+  justify-content: flex-start;
+}
+
+.card-sessions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-session-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.card-session-item + .card-session-item {
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.card-session-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.card-session-header .card-event {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.card-session-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent-highlight);
+  text-decoration: none;
+  line-height: 1.3;
+  transition: color var(--transition-fast);
+}
+
+.card-session-link:hover {
+  color: #ffffff;
+}
+
+.card-session-link:hover > span:not(.arrow-indicator) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-session-link:focus-visible {
+  outline: 2px solid var(--accent-highlight);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.card-session-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 0.45rem;
+  column-gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.card-session-meta .card-location {
+  font-size: 0.8125rem;
+}
+
 .meta-dot {
   color: var(--border-medium);
 }
@@ -309,6 +378,11 @@
     gap: 0.25rem;
   }
 
+  .card-session-link {
+    padding-block: 0.45rem;
+    margin-block: -0.45rem;
+  }
+
   .card-meta {
     justify-content: flex-start;
     row-gap: 0.65rem;
@@ -328,6 +402,12 @@
   .card.card--compact {
     padding: 0.875rem 0.95rem;
     gap: 0.85rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .card-session-item + .card-session-item {
+    border-block-start-color: CanvasText;
   }
 }
 

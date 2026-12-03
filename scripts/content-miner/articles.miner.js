@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fetchXml, extractText, cleanHtmlEntities, stripHtml, formatDate, isEnglishContent } from './utils.js';
 
 const MEDIUM_USERNAME = 'alejandrocuba';
-const ARTICLES_LIMIT = 3;
+const ARTICLES_LIMIT = 4;
 
 export function extractDescriptionExcerpt(contentEncoded, descriptionFallback) {
   if (!contentEncoded) {

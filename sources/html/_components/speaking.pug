@@ -2,33 +2,94 @@ include ../_data/speaking
 
 -
   var monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var speakingTimeline = Object.entries(
-    speaking.reduce(function(acc, event) {
-      var parts = event.date.split('-');
-      var year = parts[0];
-      var monthIdx = parseInt(parts[1], 10) - 1;
-      var day = parts[2] ? parseInt(parts[2], 10) : null;
-      var formatted = day ? monthsShort[monthIdx] + ' ' + day + ', ' + year : monthsShort[monthIdx] + ', ' + year;
 
-      var id = event.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      if (!acc[year]) acc[year] = [];
-      acc[year].push(Object.assign({}, event, {
-        id: id,
-        dateIso: event.date,
-        dateFormatted: formatted
-      }));
-      return acc;
-    }, {})
-  ).sort(function(a, b) {
-    return Number(b[0]) - Number(a[0]);
-  }).map(function(entry) {
-    return {
-      year: entry[0],
-      events: entry[1].sort(function(a, b) {
-        return (b.date || '').localeCompare(a.date || '');
-      })
-    };
-  });
+  function normalizeSlug(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+  }
+
+  function formatDate(dateStr) {
+    var parts = String(dateStr || '').split('-');
+    var year = parts[0];
+    var monthIdx = parseInt(parts[1], 10) - 1;
+    var day = parts[2] ? parseInt(parts[2], 10) : null;
+    if (isNaN(monthIdx) || !monthsShort[monthIdx]) return dateStr;
+    return day ? monthsShort[monthIdx] + ' ' + day + ', ' + year : monthsShort[monthIdx] + ', ' + year;
+  }
+
+  var speakingByYear = speaking.reduce(function(acc, event) {
+    var parts = String(event.date || '').split('-');
+    var year = parts[0];
+    var groupKey = event.talkId ? normalizeSlug(event.talkId) : normalizeSlug(event.title);
+
+    if (!acc[year]) acc[year] = {};
+    if (!acc[year][groupKey]) {
+      acc[year][groupKey] = {
+        id: 'speaking-' + year + '-' + groupKey,
+        title: event.title,
+        sessions: []
+      };
+    }
+
+    acc[year][groupKey].sessions.push(Object.assign({}, event, {
+      dateIso: event.date,
+      dateFormatted: formatDate(event.date)
+    }));
+
+    return acc;
+  }, {});
+
+  var speakingTimeline = Object.entries(speakingByYear)
+    .sort(function(a, b) {
+      return Number(b[0]) - Number(a[0]);
+    })
+    .map(function(entry) {
+      var year = entry[0];
+      var talks = Object.values(entry[1])
+        .map(function(group) {
+          var sortedSessions = group.sessions.slice().sort(function(a, b) {
+            return (b.date || '').localeCompare(a.date || '');
+          });
+          return {
+            id: group.id,
+            title: sortedSessions[0].title,
+            latestDate: sortedSessions[0].date || '',
+            sessions: sortedSessions
+          };
+        })
+        .sort(function(a, b) {
+          return b.latestDate.localeCompare(a.latestDate);
+        });
+
+      return {
+        year: year,
+        talks: talks
+      };
+    });
+
+mixin speakingSessionMeta(session)
+  span.card-format-badge(
+    class=`format-${session.format || 'in-person'}`
+    aria-label=`Format: ${session.format === 'online' ? 'Online' : 'In-Person'}`
+  )
+    if session.format === 'online'
+      svg.format-icon(width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+        circle(cx="12" cy="12" r="10")
+        line(x1="2" y1="12" x2="22" y2="12")
+        path(d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z")
+      span Online
+    else
+      svg.format-icon(width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+        path(d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z")
+        circle(cx="12" cy="10" r="3")
+      span In-Person
+
+  if session.location && (session.format !== 'online' || session.location.trim().toLowerCase() !== 'online')
+    span.card-location= session.location
 
 section#speaking.site-section(aria-labelledby="speaking-title")
   .container
@@ -46,60 +107,61 @@ section#speaking.site-section(aria-labelledby="speaking-title")
               h3.timeline-year-badge= group.year
 
             ul.speaking-grid(role="list")
-              each event in group.events
-                li.card.card--compact(id=event.id)
-                  .card-header
-                    .card-heading-group
-                      if event.event
-                        span.card-event= event.event
-                      h4.card-title
-                        if event.url
-                          a.card-title-link(href=event.url target="_blank" rel="noopener noreferrer")
+              each talk in group.talks
+                if talk.sessions.length === 1
+                  - var event = talk.sessions[0]
+                  li.card.card--compact(id=talk.id)
+                    .card-header
+                      .card-heading-group
+                        if event.event
+                          span.card-event= event.event
+                        h4.card-title
+                          if event.url
+                            a.card-title-link(href=event.url target="_blank" rel="noopener noreferrer")
+                              = event.title
+                          else
                             = event.title
-                        else
-                          = event.title
-                    time.card-date(datetime=event.dateIso)= event.dateFormatted
+                      time.card-date(datetime=event.dateIso)= event.dateFormatted
 
-                  footer.card-meta
-                    .card-meta-left
-                      .card-location
-                        if event.format === 'online'
-                          svg.card-location-icon.card-location-icon--online(width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
-                            circle(cx="12" cy="12" r="10")
-                            line(x1="2" y1="12" x2="22" y2="12")
-                            path(d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z")
-                        else
-                          svg.card-location-icon(width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
-                            path(d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z")
-                            circle(cx="12" cy="10" r="3")
-                        span= event.location
+                    footer.card-meta
+                      .card-meta-left
+                        +speakingSessionMeta(event)
 
-                      span.card-format-badge(
-                        class=`format-${event.format || 'in-person'}`
-                        aria-label=`Format: ${event.format === 'online' ? 'Online' : 'In-Person'}`
-                      )
-                        if event.format === 'online'
-                          svg.format-icon(width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
-                            rect(x="2" y="3" width="20" height="14" rx="2" ry="2")
-                            line(x1="8" y1="21" x2="16" y2="21")
-                            line(x1="12" y1="17" x2="12" y2="21")
-                          span Online
-                        else
-                          svg.format-icon(width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
-                            path(d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z")
-                            circle(cx="12" cy="10" r="3")
-                          span In-Person
+                      .card-meta-right
+                        if event.url
+                          a.card-link-arrow(
+                            href=event.url
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label=`View ${event.event ? event.event + ' — ' : ''}${event.title}`
+                          )
+                            span View event
+                            span.arrow-indicator(aria-hidden="true") ↗
+                else
+                  li.card.card--compact.card--multi-session(id=talk.id)
+                    .card-header
+                      .card-heading-group
+                        h4.card-title= talk.title
 
-                    .card-meta-right
-                      if event.url
-                        a.card-link-arrow(
-                          href=event.url
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label=`View details for ${event.title}`
-                        )
-                          span View event
-                          span.arrow-indicator(aria-hidden="true") ↗
+                    ol.card-sessions(role="list" aria-label=`Sessions for ${talk.title}`)
+                      each session in talk.sessions
+                        li.card-session-item
+                          .card-session-header
+                            if session.url
+                              a.card-session-link(
+                                href=session.url
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label=`View ${session.event} (${session.dateFormatted}) for "${talk.title}"`
+                              )
+                                span= session.event
+                                span.arrow-indicator(aria-hidden="true") ↗
+                            else
+                              span.card-event= session.event
+                            time.card-date(datetime=session.dateIso)= session.dateFormatted
+
+                          .card-session-meta
+                            +speakingSessionMeta(session)
 
     .section-footer-actions
       a.btn.btn-secondary(

@@ -60,8 +60,7 @@ All content cards across Technical Publications (Articles) and Speaking & Meetup
   - Title Link (`.card-title-link`): Inherits text color with transition to `#fff` on card hover.
   - Date (`.card-date`): Mono font (`var(--font-mono)`), `0.8125rem`, color `var(--text-muted)`.
   - Description / Location (`.card-description`, `.card-location`): `0.9375rem`, line height `1.55` / `1.4`, color `var(--text-secondary)`.
-  - Location Icon (`.card-location-icon`, `.card-location-icon--online`): Compact SVG markers.
-  - Format Badge (`.card-format-badge`): Mono font pill badge (`.format-in-person`, `.format-online`).
+  - Format Badge (`.card-format-badge`): Mono font pill badge (`.format-in-person`, `.format-online`) positioned on the left before `.card-location` (with a globe icon for `Online` and omitting redundant `"Online"` location text).
 - **Meta Footer (Borderless)**:
   - Container (`.card-meta`): Borderless flex row layout with `margin-top: auto` and `gap: 0.75rem`.
   - Left Group (`.card-meta-left`): Metadata items (time, read-time, location, format badge).
@@ -86,22 +85,40 @@ article.card(itemscope itemtype="http://schema.org/TechArticle")
         span.arrow-indicator(aria-hidden="true") ↗
 ```
 
-#### Compact Timeline Card
+#### Compact Timeline Card (Single Session)
 ```pug
-li.card.card--compact(id=event.id)
+li.card.card--compact(id=talk.id)
   .card-header
-    h3.card-title
-      a.card-title-link(href=event.url target="_blank" rel="noopener noreferrer")= event.title
+    .card-heading-group
+      span.card-event= event.event
+      h4.card-title
+        a.card-title-link(href=event.url target="_blank" rel="noopener noreferrer")= event.title
     time.card-date(datetime=event.dateIso)= event.dateFormatted
 
-  .card-meta
+  footer.card-meta
     .card-meta-left
-      .card-location
-        svg.card-location-icon(...)
-        span= event.location
-      span.card-format-badge(class=`format-${event.format}`)
-        span= event.formatLabel
+      +speakingSessionMeta(event)
     .card-meta-right
       a.card-link-arrow(href=event.url target="_blank" rel="noopener noreferrer")
-        | View event ↗
+        span View event
+        span.arrow-indicator(aria-hidden="true") ↗
+```
+
+#### Compact Timeline Card (Multi-Session)
+```pug
+li.card.card--compact.card--multi-session(id=talk.id)
+  .card-header
+    .card-heading-group
+      h4.card-title= talk.title
+
+  ol.card-sessions(role="list" aria-label=`Sessions for ${talk.title}`)
+    each session in talk.sessions
+      li.card-session-item
+        .card-session-header
+          a.card-session-link(href=session.url target="_blank" rel="noopener noreferrer")
+            span= session.event
+            span.arrow-indicator(aria-hidden="true") ↗
+          time.card-date(datetime=session.dateIso)= session.dateFormatted
+        .card-session-meta
+          +speakingSessionMeta(session)
 ```

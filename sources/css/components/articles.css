@@ -20,3 +20,14 @@
   grid-row: span 3;
   min-width: 0;
 }
+
+.articles-grid > .card:nth-child(n + 4) {
+  display: none;
+}
+
+/* Reveal 4th card exclusively in the 2-column tablet range (664px–1007px) to prevent an orphan grid slot */
+@container (width >= 664px) and (width < 1008px) {
+  .articles-grid > .card:nth-child(4) {
+    display: grid;
+  }
+}
