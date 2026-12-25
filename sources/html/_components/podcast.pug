@@ -118,7 +118,14 @@ section#podcast.site-section.podcast-section(
                   dd.podcast-stat-num= stat.number
 
           p.podcast-description(itemprop="description")
-            | I have the privilege to host Angularidades, a podcast where I sit down with framework contributors, Google Developer Experts, and Spanish-speaking engineers to explore Angular mechanics, frontend architecture, and modern web practices.
+            | I have the privilege to host 
+            a.text-link(
+              href=podcast.links.website
+              target="_blank"
+              rel="noopener noreferrer"
+              lang="es"
+            ) Angularidades
+            | , a podcast where I sit down with framework contributors, Google Developer Experts, and Spanish-speaking engineers to explore Angular mechanics, frontend architecture, and modern web practices.
 
           .podcast-actions
             ul.podcast-platform-list(role="list" aria-label="Podcast platforms and episode archive")
