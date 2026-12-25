@@ -241,6 +241,25 @@ main:focus {
   z-index: 1;
 }
 
+/* Inline Paragraph Link Primitive */
+.text-link {
+  color: var(--text-primary);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(226, 232, 240, 0.28);
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.72);
+}
+
 /* Universal Arrow Indicator & Link Hover Mechanics */
 .arrow-indicator {
   display: inline-block;
