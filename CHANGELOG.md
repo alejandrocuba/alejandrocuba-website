@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.3.0](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.2.0...v5.3.0) (2026-12-25)
+
+
+### Features
+
+* add paragraph link style for Angularidades and update deps ([#118](https://github.com/alejandrocuba/alejandrocuba-website/issues/118)) ([22e748c](https://github.com/alejandrocuba/alejandrocuba-website/commit/22e748c9accd91152889485fc4f116d1e42c23dd))
+
 ## [5.2.0](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.1.7...v5.2.0) (2026-10-28)
 
 
