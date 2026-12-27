@@ -1,7 +1,7 @@
 {
   "name": "alejandrocuba",
   "description": "Alejandro Cuba Ruiz's website",
-  "homepage": "http://alejandrocuba.com/",
+  "homepage": "https://alejandrocuba.com/",
   "version": "5.3.1",
   "type": "module",
   "scripts": {
@@ -10,6 +10,13 @@
     "preview": "vite preview",
     "preview:prod": "vite build && npx --yes firebase-tools emulators:start --only hosting",
     "serve": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:css": "stylelint \"sources/css/**/*.css\"",
+    "budget": "node scripts/check-bundle-budget.mjs",
+    "check": "pnpm run format:check && pnpm run lint:css && pnpm run test && pnpm run build && pnpm run budget",
     "update:content": "node scripts/content-miner/index.js",
     "prepare": "husky"
   },
@@ -19,13 +26,19 @@
     ]
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@lhci/cli": "0.15.1",
+    "@playwright/test": "^1.66.1",
     "@vituum/vite-plugin-pug": "^2.0.1",
     "fast-xml-parser": "^5.12.1",
     "html-minifier-terser": "^7.2.0",
     "husky": "^9.1.7",
+    "prettier": "^3.10.3",
     "sharp": "^0.35.6",
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard": "^41.1.0",
     "terser": "^5.51.4",
     "vite": "^8.4.5",
     "vituum": "^2.0.2"

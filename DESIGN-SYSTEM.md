@@ -16,14 +16,14 @@
 - `--accent-emerald: #44f5a0` (Mentorship accent)
 - `--accent-amber: #fadf68` (Warm highlight)
 - `--loading-transition-time: .75s` (Entry transition)
-- `--large-viewport: 1200px` (Desktop breakpoint)
+- `--large-viewport: 1100px` (Desktop breakpoint)
 - `--medium-viewport: 640px` (Tablet breakpoint)
 
 ## 2. Hardcoded Constants
 
-- **Text**: `var(--text-primary)` (`#e2e8f0`), `var(--text-secondary)` (`#94a3b8`), `var(--text-muted)` (`#64748b`)
+- **Text**: `var(--text-primary)` (`#e2e8f0`), `var(--text-secondary)` (`#94a3b8`), `var(--text-muted)` (`#8494aa`)
 - **Typography**:
-  - Base: `"Roboto", sans-serif`
+  - Base: `"DM Sans", sans-serif`
   - Code: `"Roboto Mono", monospace`
 
 ## 3. Breakpoints & Layout
@@ -31,13 +31,13 @@
 Mobile-first layout strategy.
 
 - **Mobile**: `<= 640px` (Default)
-- **Tablet**: `> 640px` and `< 1200px`
-- **Desktop**: `>= 1200px`
+- **Tablet**: `> 640px` and `< 1100px`
+- **Desktop**: `>= 1100px`
 
 ## 4. Components & States
 
 - **Cursor Semantics**: Explicitly declare `cursor: default` on non-clickable cards, chips, badges, and status pills (even when styled with ambient/hover effects) to ensure `cursor: pointer` is reserved exclusively for truly actionable interactive controls (links, buttons).
-- **Hover Interactions**: Zero hover translations (no `translateY`, `translateX`, or `translate` displacement on hover across cards, buttons, badges, or indicators). Rely exclusively on color, background, and border transitions.
+- **Hover Interactions**: Zero hover translations on cards, buttons, and badges (rely on color, background, and border transitions). Micro-shift exception: `.arrow-indicator` translates `translate(2px, -3px)` on link/button hover.
 - **Flicker Prevention**: `body.is-loading` disables all animations (`none !important`) during page load.
 
 ## 5. Unified Card Component ([card.css](file:///Users/zorphdark/dev/alejandrocuba-website/sources/css/core/card.css))
@@ -50,7 +50,7 @@ All content cards across Technical Publications (Articles) and Speaking & Meetup
 - **Root Container (`.card`, `.card.card--compact`)**:
   - Background: `var(--bg-surface)`, with smooth transition to `var(--bg-surface-elevated)` on hover.
   - Border: `1px solid var(--border-subtle)` transitioning to `rgba(132, 128, 255, 0.22)` on hover.
-  - Border Radius: `var(--radius-sm)` (`8px`).
+  - Border Radius: `var(--radius-sm)` (`6px`).
   - Padding: `1.5rem` (standard), `1.25rem 1.35rem` (`.card--compact`).
   - Cursor: `cursor: default`.
   - Zero-Blur Radial Gradient Halo (`::before`): Mask-composite radial gradient halo that smoothly fades in on card hover (`opacity: 0` -> `1`). Zero hover displacement.
@@ -69,6 +69,7 @@ All content cards across Technical Publications (Articles) and Speaking & Meetup
 ### Standard Card Skeleton Patterns (Pug)
 
 #### Vertical Article Card
+
 ```pug
 article.card(itemscope itemtype="http://schema.org/TechArticle")
   h3.card-title(itemprop="headline")
@@ -86,6 +87,7 @@ article.card(itemscope itemtype="http://schema.org/TechArticle")
 ```
 
 #### Compact Timeline Card (Single Session)
+
 ```pug
 li.card.card--compact(id=talk.id)
   .card-header
@@ -105,6 +107,7 @@ li.card.card--compact(id=talk.id)
 ```
 
 #### Compact Timeline Card (Multi-Session)
+
 ```pug
 li.card.card--compact.card--multi-session(id=talk.id)
   .card-header

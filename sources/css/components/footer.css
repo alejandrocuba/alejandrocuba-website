@@ -89,14 +89,26 @@
   transform: rotate(0deg);
 }
 
-/* Fluid Content Transition */
+/* Fluid Content Transition (Progressive CSS ::details-content) */
+.footer-metrics-disclosure::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    content-visibility 0.45s allow-discrete;
+}
+
+.footer-metrics-disclosure[open]::details-content {
+  block-size: auto;
+}
+
 .footer-metrics-content-wrapper {
   width: 100%;
   opacity: 0;
   transform: translateY(-10px);
   transition:
-    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .footer-metrics-disclosure[open] .footer-metrics-content-wrapper {
@@ -170,7 +182,8 @@
   transition: color var(--transition-fast);
 }
 
-.cwv-abbr:hover {
+.cwv-abbr:hover,
+.cwv-abbr:focus-visible {
   background-image: repeating-linear-gradient(
     to right,
     var(--accent-cyan) 0,
@@ -179,6 +192,12 @@
     transparent 7px
   );
   color: var(--text-primary);
+}
+
+.cwv-abbr:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 .footer-link {
@@ -231,6 +250,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .footer-metrics-disclosure::details-content,
   .footer-metrics-content-wrapper,
   .disclosure-caret,
   .footer-metrics-summary {

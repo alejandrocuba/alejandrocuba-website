@@ -1,6 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fetchXml, extractText, cleanHtmlEntities, stripHtml, formatDate, isEnglishContent } from './utils.js';
+import {
+  fetchXml,
+  extractText,
+  cleanHtmlEntities,
+  stripHtml,
+  formatDate,
+  isEnglishContent
+} from './utils.js';
 
 const MEDIUM_USERNAME = 'alejandrocuba';
 const ARTICLES_LIMIT = 4;
@@ -25,7 +32,9 @@ export function extractDescriptionExcerpt(contentEncoded, descriptionFallback) {
       const pSentence = (firstP.match(/[^.!?]+[.!?]+/g) || [firstP])[0].trim();
       return pSentence.length > 180
         ? pSentence.slice(0, 177).replace(/\s+\S*$/, '') + '...'
-        : (pSentence.endsWith('.') ? pSentence : `${pSentence}.`);
+        : pSentence.endsWith('.')
+          ? pSentence
+          : `${pSentence}.`;
     }
   }
 
@@ -37,7 +46,8 @@ function readExistingArticles(filePath) {
   if (!fs.existsSync(filePath)) return [];
   const content = fs.readFileSync(filePath, 'utf8');
   const articles = [];
-  const regex = /\{\s*title:\s*"((?:\\"|[^"])+)",\s*description:\s*"((?:\\"|[^"])+)",\s*date:\s*"([^"]+)",\s*dateFormatted:\s*"([^"]+)",\s*url:\s*"([^"]+)"\s*\}/g;
+  const regex =
+    /\{\s*title:\s*"((?:\\"|[^"])+)",\s*description:\s*"((?:\\"|[^"])+)",\s*date:\s*"([^"]+)",\s*dateFormatted:\s*"([^"]+)",\s*url:\s*"([^"]+)"\s*\}/g;
   let match;
   while ((match = regex.exec(content)) !== null) {
     articles.push({
@@ -63,7 +73,9 @@ export async function processMediumArticles({
   const data = await fetchXml(feedUrl);
   const items = Array.isArray(data.rss?.channel?.item)
     ? data.rss.channel.item
-    : data.rss?.channel?.item ? [data.rss.channel.item] : [];
+    : data.rss?.channel?.item
+      ? [data.rss.channel.item]
+      : [];
 
   if (items.length === 0) {
     throw new Error('No articles found in Medium feed');
@@ -75,7 +87,11 @@ export async function processMediumArticles({
     const rawLink = extractText(item.link);
     const url = rawLink.split('?')[0];
 
-    const categoriesRaw = item.category ? (Array.isArray(item.category) ? item.category : [item.category]) : [];
+    const categoriesRaw = item.category
+      ? Array.isArray(item.category)
+        ? item.category
+        : [item.category]
+      : [];
     const categories = categoriesRaw.map(extractText);
     const contentEncoded = extractText(item['content:encoded']);
     const descriptionFallback = extractText(item.description);
@@ -83,7 +99,7 @@ export async function processMediumArticles({
     // Exclude podcast episode summaries/notes (they belong to Podcast section)
     const isPodcastNote =
       url.includes('/angularidades/') ||
-      categories.some(c => c.toLowerCase() === 'podcast') ||
+      categories.some((c) => c.toLowerCase() === 'podcast') ||
       (contentEncoded && contentEncoded.includes('Angularidades podcast'));
 
     if (isPodcastNote) {
@@ -134,13 +150,17 @@ export async function processMediumArticles({
 
   console.log(`Selected top ${articles.length} frontend development articles.`);
 
-  const pugItems = articles.map(art => `    {
-      title: "${art.title.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}",
-      description: "${art.description.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}",
-      date: "${art.date}",
-      dateFormatted: "${art.dateFormatted}",
-      url: "${art.url}"
-    }`).join(',\n');
+  const pugItems = articles
+    .map(
+      (art) => `    {
+      title: ${JSON.stringify(art.title)},
+      description: ${JSON.stringify(art.description)},
+      date: ${JSON.stringify(art.date)},
+      dateFormatted: ${JSON.stringify(art.dateFormatted)},
+      url: ${JSON.stringify(art.url)}
+    }`
+    )
+    .join(',\n');
 
   const newArticlesPug = `-
   var articles = [
@@ -148,7 +168,9 @@ ${pugItems}
   ]
 `;
 
-  const currentArticlesPug = fs.existsSync(articlesDataFile) ? fs.readFileSync(articlesDataFile, 'utf8') : '';
+  const currentArticlesPug = fs.existsSync(articlesDataFile)
+    ? fs.readFileSync(articlesDataFile, 'utf8')
+    : '';
   const hasChanges = newArticlesPug.trim() !== currentArticlesPug.trim();
 
   if (hasChanges) {

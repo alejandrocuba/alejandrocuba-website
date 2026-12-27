@@ -1,6 +1,19 @@
 import { XMLParser } from 'fast-xml-parser';
 
-export const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const MONTH_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec'
+];
 
 export function cleanHtmlEntities(text) {
   if (!text) return '';
@@ -38,9 +51,15 @@ export function formatDate(dateObj) {
   return { date: dateStr, dateFormatted };
 }
 
+export function isValidYouTubeVideoId(id) {
+  return /^[a-zA-Z0-9_-]{11}$/.test(String(id || ''));
+}
+
 const DEFAULT_HEADERS = {
-  'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36',
-  'Accept': 'application/xml, text/xml, application/rss+xml, application/atom+xml, text/html;q=0.9, */*;q=0.8',
+  'User-Agent':
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36',
+  Accept:
+    'application/xml, text/xml, application/rss+xml, application/atom+xml, text/html;q=0.9, */*;q=0.8',
   'Accept-Language': 'en-US,en;q=0.9,es;q=0.8'
 };
 
@@ -66,17 +85,14 @@ export async function fetchWithRetry(url, options = {}) {
   let lastError;
 
   for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-
       const response = await fetch(url, {
         ...fetchOpts,
         headers: mergedHeaders,
         signal: controller.signal
       });
-
-      clearTimeout(timeoutId);
 
       if (response.ok) {
         return response;
@@ -99,6 +115,8 @@ export async function fetchWithRetry(url, options = {}) {
       if (attempt === retries || (!isNetwork && !lastError.message?.startsWith('HTTP '))) {
         throw new Error(`Failed to fetch ${url}: ${err.message}`);
       }
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     const delay = Math.min(
@@ -138,20 +156,72 @@ export function extractText(val) {
 }
 
 const SPANISH_FUNCTION_WORDS = new Set([
-  'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas',
-  'de', 'del', 'al', 'a', 'en', 'con', 'por', 'para', 'sin', 'sobre',
-  'y', 'e', 'o', 'u', 'pero', 'mas', 'que', 'como', 'si'
+  'el',
+  'la',
+  'los',
+  'las',
+  'un',
+  'una',
+  'unos',
+  'unas',
+  'de',
+  'del',
+  'al',
+  'a',
+  'en',
+  'con',
+  'por',
+  'para',
+  'sin',
+  'sobre',
+  'y',
+  'e',
+  'o',
+  'u',
+  'pero',
+  'mas',
+  'que',
+  'como',
+  'si'
 ]);
 
 const ENGLISH_FUNCTION_WORDS = new Set([
-  'the', 'a', 'an',
-  'of', 'in', 'to', 'for', 'with', 'on', 'at', 'from', 'by', 'about', 'into', 'through', 'after',
-  'and', 'but', 'or', 'so', 'yet', 'if', 'as', 'than', 'that', 'this', 'these', 'those'
+  'the',
+  'a',
+  'an',
+  'of',
+  'in',
+  'to',
+  'for',
+  'with',
+  'on',
+  'at',
+  'from',
+  'by',
+  'about',
+  'into',
+  'through',
+  'after',
+  'and',
+  'but',
+  'or',
+  'so',
+  'yet',
+  'if',
+  'as',
+  'than',
+  'that',
+  'this',
+  'these',
+  'those'
 ]);
 
 export function isEnglishContent(title, description = '') {
   const text = `${title} ${description}`.toLowerCase();
-  const words = text.replace(/[^a-záéíóúñü\s]/g, ' ').split(/\s+/).filter(Boolean);
+  const words = text
+    .replace(/[^a-záéíóúñü\s]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
 
   let esCount = 0;
   let enCount = 0;

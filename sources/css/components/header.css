@@ -125,17 +125,17 @@
 
 /* Active Highlighted State */
 .nav-link.is-active,
-.nav-link[aria-current="true"],
-.nav-link[aria-current="location"],
-.nav-link[aria-current="page"] {
+.nav-link[aria-current='true'],
+.nav-link[aria-current='location'],
+.nav-link[aria-current='page'] {
   color: var(--accent-highlight);
   font-weight: 600;
 }
 
 .nav-link.is-active:hover,
-.nav-link[aria-current="true"]:hover,
-.nav-link[aria-current="location"]:hover,
-.nav-link[aria-current="page"]:hover {
+.nav-link[aria-current='true']:hover,
+.nav-link[aria-current='location']:hover,
+.nav-link[aria-current='page']:hover {
   color: var(--accent-highlight-hover);
   font-weight: 600;
 }
@@ -178,7 +178,7 @@ details[open] .nav-dropdown-trigger {
 }
 
 .nav-dropdown-trigger.is-active,
-.nav-dropdown-trigger[aria-current="true"] {
+.nav-dropdown-trigger[aria-current='true'] {
   color: var(--accent-highlight);
   font-weight: 600;
 }

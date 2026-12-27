@@ -1,7 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { fetchXml, fetchWithRetry, extractText, cleanHtmlEntities } from './utils.js';
+import {
+  fetchXml,
+  fetchWithRetry,
+  extractText,
+  cleanHtmlEntities,
+  isValidYouTubeVideoId
+} from './utils.js';
 
 const YOUTUBE_CHANNEL_ID = 'UCt-RapUjjh1cfbZJRrUgtEA';
 
@@ -14,7 +20,9 @@ export async function processPodcastEpisode({ rootDir, channelId = YOUTUBE_CHANN
   const data = await fetchXml(feedUrl);
   const entries = Array.isArray(data.feed?.entry)
     ? data.feed.entry
-    : data.feed?.entry ? [data.feed.entry] : [];
+    : data.feed?.entry
+      ? [data.feed.entry]
+      : [];
 
   if (entries.length === 0) {
     throw new Error('No entries found in YouTube feed');
@@ -38,6 +46,9 @@ export async function processPodcastEpisode({ rootDir, channelId = YOUTUBE_CHANN
   }
 
   const videoId = extractText(latestEpisodeEntry['yt:videoId']);
+  if (!isValidYouTubeVideoId(videoId)) {
+    throw new Error(`Invalid YouTube videoId: ${JSON.stringify(videoId)}`);
+  }
   const title = cleanHtmlEntities(extractText(latestEpisodeEntry.title));
   const epNumber = detectedEpNumber || 84;
 
@@ -117,17 +128,18 @@ export async function processPodcastEpisode({ rootDir, channelId = YOUTUBE_CHANN
   var podcast = {
     episodes: [
       {
-        videoId: "${episode.videoId}",
-        title: "${episode.title.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}",
-        image: "${episode.image}"
+        videoId: ${JSON.stringify(episode.videoId)},
+        title: ${JSON.stringify(episode.title)},
+        image: ${JSON.stringify(episode.image)}
       }
     ],
     stats: [
-      { number: "${episode.epNumber}", label: "Episodes" },
+      { number: ${JSON.stringify(String(episode.epNumber))}, label: "Episodes" },
       { number: "80+", label: "Guests" },
       { number: "20+", label: "Countries" }
     ],
     links: {
+      website: "https://angularidades.com",
       youtube: "https://www.youtube.com/@angularidades/videos",
       spotify: "https://open.spotify.com/show/7FwUhfnOuntP3sbOvabYDi",
       apple: "https://podcasts.apple.com/us/podcast/angularidades/id1702444448"
@@ -135,7 +147,9 @@ export async function processPodcastEpisode({ rootDir, channelId = YOUTUBE_CHANN
   }
 `;
 
-  const currentPodcastPug = fs.existsSync(podcastDataFile) ? fs.readFileSync(podcastDataFile, 'utf8') : '';
+  const currentPodcastPug = fs.existsSync(podcastDataFile)
+    ? fs.readFileSync(podcastDataFile, 'utf8')
+    : '';
   const hasChanges = newPodcastPug.trim() !== currentPodcastPug.trim();
 
   if (hasChanges) {
