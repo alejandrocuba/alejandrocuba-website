@@ -58,6 +58,7 @@ Personal website for Alejandro Cuba Ruiz with links to his social media and proj
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone <repository-url>
    cd alejandrocuba

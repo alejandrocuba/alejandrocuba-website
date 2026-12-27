@@ -9,13 +9,15 @@ function htmlOptimizerPlugin() {
     name: 'html-optimizer-plugin',
     enforce: 'post',
     async generateBundle(options, bundle) {
-      const htmlFile = Object.values(bundle).find(f => f.fileName.endsWith('.html'));
-      const cssFile = Object.values(bundle).find(f => f.fileName.endsWith('.css'));
+      const htmlFile = Object.values(bundle).find((f) => f.fileName.endsWith('.html'));
+      const cssFile = Object.values(bundle).find((f) => f.fileName.endsWith('.css'));
       if (htmlFile) {
-        let html = typeof htmlFile.source === 'string' ? htmlFile.source : htmlFile.source.toString('utf8');
+        let html =
+          typeof htmlFile.source === 'string' ? htmlFile.source : htmlFile.source.toString('utf8');
 
         if (cssFile) {
-          const cssContent = typeof cssFile.source === 'string' ? cssFile.source : cssFile.source.toString('utf8');
+          const cssContent =
+            typeof cssFile.source === 'string' ? cssFile.source : cssFile.source.toString('utf8');
           const escapedFileName = cssFile.fileName.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
           const cssRegex = new RegExp(`<link[^>]*href=["'][^"']*${escapedFileName}["'][^>]*>`, 'g');
           html = html.replace(cssRegex, () => `<style>${cssContent}</style>`);
@@ -45,7 +47,7 @@ export default defineConfig({
       }
     }),
     pug(),
-    htmlOptimizerPlugin(),
+    htmlOptimizerPlugin()
   ],
   publicDir: resolve(import.meta.dirname, 'public'),
   build: {
@@ -70,7 +72,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '/sources': resolve(import.meta.dirname, 'sources'),
-      '/assets': resolve(import.meta.dirname, 'public/assets'),
-    },
-  },
+      '/assets': resolve(import.meta.dirname, 'public/assets')
+    }
+  }
 });

@@ -2,6 +2,8 @@
   "name": "Alejandro Cuba Ruiz",
   "short_name": "Alejandro Cuba",
   "description": "Alejandro Cuba Ruiz is an Angular GDE and Principal Frontend Engineer focused on modern web architecture, writing, speaking, and developer mentorship.",
+  "id": "/",
+  "scope": "/",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0d0f12",
@@ -19,10 +21,10 @@
       "type": "image/png"
     },
     {
-      "src": "/assets/images/icons/favicon-196x196.png",
-      "sizes": "196x196",
+      "src": "/assets/images/icons/favicon-192x192.png",
+      "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/assets/images/icons/apple-touch-icon-144x144-precomposed.png",
@@ -33,7 +35,13 @@
       "src": "/assets/images/icons/favicon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/icons/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

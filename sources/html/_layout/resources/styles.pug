@@ -4,8 +4,7 @@ link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
 
 block styles
   //- Load Google Fonts asynchronously to prevent render-blocking
-  link(rel='preload', as='style', href='https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Roboto+Mono:wght@400;500;600&display=swap')
-  link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Roboto+Mono:wght@400;500;600&display=swap', media='print', onload="this.media='all'")
+  link#google-fonts-css(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Roboto+Mono:wght@400;500;600&display=swap', media='print')
   noscript
     link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Roboto+Mono:wght@400;500;600&display=swap')
 

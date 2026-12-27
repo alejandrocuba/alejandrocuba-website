@@ -117,7 +117,7 @@
   background: radial-gradient(
     circle at 50% 50%,
     rgba(var(--accent-highlight-rgb), 0.22) 0%,
-    rgba(var(--accent-highlight-rgb), 0.10) 38%,
+    rgba(var(--accent-highlight-rgb), 0.1) 38%,
     rgba(var(--accent-highlight-rgb), 0.02) 62%,
     transparent 72%
   );
@@ -197,6 +197,6 @@
   .hero-visual {
     right: -70px;
     width: 560px;
-    opacity: 0.10;
+    opacity: 0.1;
   }
 }

@@ -8,15 +8,18 @@ if (typeof navigator !== 'undefined' && navigator.modelContext) {
       content: [
         {
           type: 'text',
-          text: 'Alejandro Cuba Ruiz is a Principal Frontend Engineer, Google Developer Expert in Angular, and ng-Champion based in Miami Beach, FL. Check out https://alejandrocuba.com/llms.txt for full biography and links.'
+          text: 'Alejandro Cuba Ruiz is a Principal Frontend Engineer and Google Developer Expert in Angular based in Miami Beach, FL. Check out https://alejandrocuba.com/llms.txt for full biography and links.'
         }
       ]
     })
   };
 
   try {
-    navigator.modelContext.provideContext?.({ tools: [tool] });
-    navigator.modelContext.registerTool?.(tool);
+    if (typeof navigator.modelContext.registerTool === 'function') {
+      navigator.modelContext.registerTool(tool);
+    } else if (typeof navigator.modelContext.provideContext === 'function') {
+      navigator.modelContext.provideContext({ tools: [tool] });
+    }
   } catch (e) {
     console.error('WebMCP registration failed:', e);
   }

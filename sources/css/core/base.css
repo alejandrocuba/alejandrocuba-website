@@ -87,6 +87,10 @@ main:focus {
   scroll-margin-top: calc(72px + 1.25rem - var(--section-spacing));
 }
 
+.site-section:focus:not(:focus-visible) {
+  outline: none;
+}
+
 #about {
   scroll-margin-top: 0;
 }
@@ -127,14 +131,6 @@ main:focus {
   color: var(--text-primary);
   margin: 0;
   text-wrap: balance;
-}
-
-.section-header-split {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
-  flex-wrap: wrap;
 }
 
 .section-footer-actions {
@@ -190,17 +186,6 @@ main:focus {
   outline-offset: 3px;
 }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid transparent;
-  padding-inline: 0.75rem;
-}
-
-.btn-ghost:hover {
-  color: #ffffff;
-}
-
 .btn-icon {
   padding: 0;
   width: 46px;
@@ -209,36 +194,6 @@ main:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.btn-group {
-  display: inline-flex;
-  align-items: stretch;
-  height: 46px;
-}
-
-.btn-group .btn {
-  border-radius: 0;
-  height: 100%;
-}
-
-.btn-group .btn:first-child {
-  border-top-left-radius: var(--radius-sm);
-  border-bottom-left-radius: var(--radius-sm);
-}
-
-.btn-group .btn:last-child {
-  border-top-right-radius: var(--radius-sm);
-  border-bottom-right-radius: var(--radius-sm);
-}
-
-.btn-group .btn + .btn {
-  margin-left: -1px;
-}
-
-.btn-group .btn:hover,
-.btn-group .btn:focus-visible {
-  z-index: 1;
 }
 
 /* Inline Paragraph Link Primitive */
@@ -314,19 +269,6 @@ button:focus-visible .arrow-indicator {
 :focus-visible {
   outline: 2px solid var(--accent-cyan);
   outline-offset: 3px;
-}
-
-/* Screen Reader Utility */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-  white-space: nowrap;
 }
 
 /* Instant CSS Tooltip System (Zero Delay) */

@@ -147,7 +147,7 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #EA7600;
+  background: #ea7600;
   color: #fff;
   display: flex;
   align-items: center;
@@ -253,7 +253,7 @@
 /* Countries Stat Easter Egg */
 .podcast-stat-item--countries {
   position: relative;
-  cursor: none;
+  cursor: default;
   outline: none;
 }
 
@@ -289,7 +289,13 @@
   border-radius: 50%;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 36% 28%, #38bdf8 0%, #0284c7 38%, #0369a1 72%, #082f49 100%);
+  background: radial-gradient(
+    circle at 36% 28%,
+    #38bdf8 0%,
+    #0284c7 38%,
+    #0369a1 72%,
+    #082f49 100%
+  );
   box-shadow:
     inset -3px -3px 6px rgba(0, 0, 0, 0.75),
     inset 2px 2px 4px rgba(255, 255, 255, 0.5),
@@ -354,7 +360,12 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.15) 32%, rgba(255, 255, 255, 0) 58%);
+  background: radial-gradient(
+    circle at 32% 24%,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.15) 32%,
+    rgba(255, 255, 255, 0) 58%
+  );
   pointer-events: none;
 }
 

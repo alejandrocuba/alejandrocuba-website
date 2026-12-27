@@ -5,6 +5,7 @@ This website supports AI agent registration via the `auth.md` protocol. Agents c
 ## Discovery
 
 Agents can discover the registration endpoints and metadata by reading the following metadata documents:
+
 - **Protected Resource Metadata (PRM)**: `https://alejandrocuba.com/.well-known/oauth-protected-resource`
 - **Authorization Server Metadata**: `https://alejandrocuba.com/.well-known/oauth-authorization-server`
 
@@ -60,4 +61,3 @@ If needed, the credentials can be associated with a user using the Claim URI:
 Credentials can be revoked using the Revocation URI:
 
 - **Revocation URI**: `https://alejandrocuba.com/agent/revoke`
-
