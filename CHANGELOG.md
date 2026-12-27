@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.3.2](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.1...v5.3.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **ci:** skip Firebase preview on Dependabot PRs and scope audit to prod ([#127](https://github.com/alejandrocuba/alejandrocuba-website/issues/127)) ([f1c3a23](https://github.com/alejandrocuba/alejandrocuba-website/commit/f1c3a2327dc8377160bf974fe4732e9306445a81))
+
 ## [5.3.1](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.0...v5.3.1) (2026-12-26)
 
 
