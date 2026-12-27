@@ -85,5 +85,11 @@ test.describe('alejandrocuba.com smoke, SEO & accessibility', () => {
     const iframe = page.locator('.video-preview-wrapper iframe');
     await expect(iframe).toHaveCount(1);
     await expect(iframe).toHaveAttribute('src', /https:\/\/www\.youtube-nocookie\.com\/embed\//);
+
+    // Footer disclosure opens and scrolls its content into view
+    const footerSummary = page.locator('.footer-metrics-summary');
+    await footerSummary.click();
+    await expect(page.locator('.footer-metrics-disclosure')).toHaveAttribute('open', '');
+    await expect(page.locator('.tech-github-btn')).toBeInViewport();
   });
 });
