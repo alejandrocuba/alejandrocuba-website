@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.3.5](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.4...v5.3.5) (2026-12-27)
+
+
+### Bug Fixes
+
+* **footer:** follow CSS disclosure expansion so opened content scrolls into view ([#136](https://github.com/alejandrocuba/alejandrocuba-website/issues/136)) ([2f0c183](https://github.com/alejandrocuba/alejandrocuba-website/commit/2f0c183d35d77e399e8fff326c02b901c4d686b8))
+
 ## [5.3.4](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.3...v5.3.4) (2026-12-27)
 
 
