@@ -3,6 +3,9 @@
 Personal website for Alejandro Cuba Ruiz with links to his social media and projects.
 
 <p align="center">
+  <a href="https://github.com/alejandrocuba/alejandrocuba-website/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/alejandrocuba/alejandrocuba-website/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI" alt="CI Status" />
+  </a>
   <a href="https://github.com/alejandrocuba/alejandrocuba-website/actions/workflows/firebase-hosting-merge.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/alejandrocuba/alejandrocuba-website/firebase-hosting-merge.yml?branch=main&style=for-the-badge&logo=firebase&label=Firebase%20Hosting" alt="Firebase Hosting Status" />
   </a>
@@ -39,7 +42,7 @@ Personal website for Alejandro Cuba Ruiz with links to his social media and proj
 │   ├── css/            # CSS styles and components
 │   ├── html/           # Pug components, layouts, and data
 │   │   ├── _components/
-│   │   ├── _data/      # JSON data for Pug templates
+│   │   ├── _data/      # Pug data files for templates
 │   │   ├── _layout/    # HTML templates
 │   │   └── index.pug   # Main entry point template
 │   └── js/             # JavaScript files
@@ -87,7 +90,7 @@ Generate the production-ready build in the `dist/` directory:
 pnpm run build
 ```
 
-The build includes a `postbuild` script to ensure the correct entry point name (`index.html`).
+Vite compiles the Pug templates, inlines CSS into `dist/index.html`, and outputs a flat `dist/` directory for Firebase Hosting.
 
 ### Previewing the Build
 
@@ -97,11 +100,25 @@ Preview the built static files with Vite:
 pnpm run preview
 ```
 
-Preview with full production simulation (Firebase Hosting emulator with exact headers, CSP, and rewrites):
+Preview with full production simulation (Firebase Hosting emulator with exact headers and CSP):
 
 ```bash
 pnpm run preview:prod
 ```
+
+### Scripts & CI Quality Gates
+
+```bash
+pnpm run check          # Run format:check, lint:css, test, build, and budget
+pnpm run format:check   # Verify Prettier formatting
+pnpm run lint:css       # Lint CSS with Stylelint
+pnpm run test           # Run Content Miner unit tests (node:test)
+pnpm run budget         # Enforce JS bundle size budget
+pnpm run test:e2e       # Run Playwright + axe-core WCAG 2.2 AA smoke tests
+pnpm run update:content # Sync latest podcast episode and Medium articles
+```
+
+Pull requests automatically run formatting, CSS linting, unit tests, production build, bundle budget checks, Playwright + `@axe-core/playwright`, Lighthouse CI, and `pnpm audit --prod`.
 
 ## 🚀 Deployment
 
