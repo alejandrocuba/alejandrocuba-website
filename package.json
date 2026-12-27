@@ -33,7 +33,7 @@
     "@lhci/cli": "0.15.1",
     "@playwright/test": "^1.66.1",
     "@vituum/vite-plugin-pug": "^2.0.1",
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "html-minifier-terser": "^7.2.0",
     "husky": "^9.1.7",
     "prettier": "^3.10.3",
@@ -41,7 +41,7 @@
     "stylelint": "^18.3.0",
     "stylelint-config-standard": "^41.1.0",
     "terser": "^5.51.4",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vituum": "^2.0.2"
   }
 }
