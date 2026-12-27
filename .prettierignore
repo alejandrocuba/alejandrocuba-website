@@ -13,10 +13,6 @@ build/
 out/
 tmp/
 tmp-*/
-playwright-report/
-test-results/
-.lighthouseci/
-public/archive/
 
 # Local configurations & assets
 .env*
