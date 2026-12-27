@@ -22,5 +22,5 @@
 
 - **Paths**: ALWAYS use the `path` object from `sources/html/_layout/setup/path.pug` (e.g., `path.images`). NO hardcoded relative paths.
 - **Build**: Do NOT modify `vite.config.js` if it breaks the "flat" `dist/` structure required for Firebase.
-- **Analytics**: Do NOT alter the GTM/GA ID in `sources/js/analytics.js` without explicit authorization.
+- **Analytics**: Analytics are handled via Cloudflare Web Analytics (no GA4/GTM script in the repo); keep `https://static.cloudflareinsights.com` and `https://cloudflareinsights.com` allowed in `firebase.json` CSP.
 - **Browser Subagent**: NEVER execute or launch the `browser_subagent` tool unless the user explicitly instructs to do so.
