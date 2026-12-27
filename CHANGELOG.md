@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.3.3](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.2...v5.3.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **ci:** declare packageManager and fix Lighthouse SEO and a11y checks ([#131](https://github.com/alejandrocuba/alejandrocuba-website/issues/131)) ([627025e](https://github.com/alejandrocuba/alejandrocuba-website/commit/627025edd7d62c0ab49164e54e5527ef2e0eb2bb))
+
 ## [5.3.2](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.1...v5.3.2) (2026-12-27)
 
 
