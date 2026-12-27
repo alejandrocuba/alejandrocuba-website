@@ -91,6 +91,7 @@
 
 /* Fluid Content Transition (Progressive CSS ::details-content) */
 .footer-metrics-disclosure::details-content {
+  width: 100%;
   block-size: 0;
   overflow: clip;
   transition:
