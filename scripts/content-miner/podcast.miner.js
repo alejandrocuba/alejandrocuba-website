@@ -83,8 +83,8 @@ export async function processPodcastEpisode({ rootDir, channelId = YOUTUBE_CHANN
     }
 
     await sharp(thumbBuffer)
-      .resize(1280, 720, { fit: 'cover' })
-      .webp({ quality: 85 })
+      .resize(960, 540, { fit: 'cover' })
+      .webp({ quality: 80 })
       .toFile(targetWebpPath);
 
     await sharp(thumbBuffer)
