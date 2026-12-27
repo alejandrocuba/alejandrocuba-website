@@ -42,7 +42,7 @@ section#podcast.site-section.podcast-section(
               img.video-thumbnail(
                 src=path.images + featuredEpisode.image
                 srcset=`${path.images}${imageFilenameBase}-480w.webp 480w, ${path.images}${imageFilenameBase}-720w.webp 720w, ${path.images}${featuredEpisode.image} 1280w`
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
+                sizes="(max-width: 640px) 380px, (max-width: 1024px) 480px, 480px"
                 alt=`YouTube preview for ${featuredEpisode.title}`
                 width="1280"
                 height="720"
