@@ -2,7 +2,7 @@
   "name": "alejandrocuba",
   "description": "Alejandro Cuba Ruiz's website",
   "homepage": "https://alejandrocuba.com/",
-  "version": "5.3.3",
+  "version": "5.3.4",
   "type": "module",
   "packageManager": "pnpm@12.14.0",
   "scripts": {
