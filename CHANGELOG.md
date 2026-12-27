@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.3.4](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.3...v5.3.4) (2026-12-27)
+
+
+### Performance Improvements
+
+* **podcast:** cap responsive thumbnail at 960w to eliminate oversized image delivery ([#133](https://github.com/alejandrocuba/alejandrocuba-website/issues/133)) ([fb61b4a](https://github.com/alejandrocuba/alejandrocuba-website/commit/fb61b4ae76b022b213aff25ac639963cb71588af))
+
 ## [5.3.3](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.2...v5.3.3) (2026-12-27)
 
 
