@@ -13,7 +13,9 @@ export function initCwvMonitor() {
     if (lcpEl) lcpEl.textContent = `${(val / 1000).toFixed(2)}s`;
   };
 
-  let clsValue = 0;
+  let maxCls = 0;
+  let sessionValue = 0;
+  let sessionEntries = [];
   const updateCLS = (val) => {
     if (clsEl) clsEl.textContent = val.toFixed(2);
   };
@@ -45,9 +47,25 @@ export function initCwvMonitor() {
 
   observePerf('layout-shift', {}, (entries) => {
     for (const entry of entries) {
-      if (!entry.hadRecentInput) {
-        clsValue += entry.value;
-        updateCLS(clsValue);
+      if (entry.hadRecentInput || typeof entry.value !== 'number') continue;
+      const first = sessionEntries[0];
+      const last = sessionEntries[sessionEntries.length - 1];
+      if (
+        sessionValue &&
+        first &&
+        last &&
+        entry.startTime - last.startTime < 1000 &&
+        entry.startTime - first.startTime < 5000
+      ) {
+        sessionValue += entry.value;
+        sessionEntries.push(entry);
+      } else {
+        sessionValue = entry.value;
+        sessionEntries = [entry];
+      }
+      if (sessionValue > maxCls) {
+        maxCls = sessionValue;
+        updateCLS(maxCls);
       }
     }
   });
