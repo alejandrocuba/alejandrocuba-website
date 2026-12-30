@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.4.0](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.6...v5.4.0) (2026-12-30)
+
+
+### Features
+
+* **deploy:** migrate hosting from Firebase to Cloudflare Workers Static Assets ([#147](https://github.com/alejandrocuba/alejandrocuba-website/issues/147)) ([da117e5](https://github.com/alejandrocuba/alejandrocuba-website/commit/da117e5c6723e777a79dee9240626d0bacc862e0))
+
 ## [5.3.6](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.5...v5.3.6) (2026-12-30)
 
 
