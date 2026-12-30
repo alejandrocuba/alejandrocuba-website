@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.3.6](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.5...v5.3.6) (2026-12-30)
+
+
+### Bug Fixes
+
+* **cwv:** use official CLS session-window algorithm ([#142](https://github.com/alejandrocuba/alejandrocuba-website/issues/142)) ([31d86e4](https://github.com/alejandrocuba/alejandrocuba-website/commit/31d86e4d933ae073300c208a8b77b30edf0eed6d))
+
 ## [5.3.5](https://github.com/alejandrocuba/alejandrocuba-website/compare/v5.3.4...v5.3.5) (2026-12-27)
 
 
